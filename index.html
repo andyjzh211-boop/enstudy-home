@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周末英语充电站 · 居家自学总目录</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-soft: #eef6f2;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d8e5df;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #e6f6f0 0%, var(--bg) 48%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 58%, #14b8a6 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 14px 34px rgba(15, 118, 110, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Controls Bar */
+    .controls {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfa;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.show {
+      display: inline-flex;
+    }
+
+    .unit-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfa;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .unit-select:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+    }
+
+    /* Section Header */
+    .result-bar {
+      margin: 22px 2px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .result-bar b {
+      color: var(--primary-dark);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #99d5c9;
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.13);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-unit {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid #b8e3d8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge-cat {
+      background: var(--accent-soft);
+      color: #92400e;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-foot {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #115e59;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-enter:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .card.is-soon {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-style: dashed;
+      border-color: #cbd5e1;
+    }
+
+    .badge-soon {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-soon:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-box button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      padding: 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #475569;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tips-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 22px 18px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🌿 周末英语充电站 · 居家自学总目录</h1>
+          <p>周末在家收藏这一个网址，随时打卡「课本词海随身听」「周末提分刷题馆」「词汇进阶能量站」「妙笔写作灵感屋」与「高分英语练字坊」，轻松完成居家自学。</p>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn-glass" id="btnTips">📱 收藏与使用指南</button>
+          <button type="button" class="btn-glass" id="btnAddHelper">➕ 老师新增网页助手</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </header>
+
+    <section class="controls" aria-label="筛选与搜索">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜索平台或学习目标（如：随身听、刷题馆、读后续写、应用文、练字坊）..." />
+          <button type="button" class="clear-btn" id="btnClearSearch" aria-label="清空搜索">×</button>
+        </div>
+        <select id="unitSelect" class="unit-select" aria-label="按单元筛选"></select>
+      </div>
+      <div class="filter-row" id="categoryBar"></div>
+    </section>
+
+    <div class="result-bar">
+      <span id="resultSummary">共显示 <b>0</b> 个学习网页</span>
+      <span>💡 点击卡片右下角按钮即可进入对应自学平台</span>
+    </div>
+
+    <main class="grid" id="cardGrid"></main>
+
+    <footer>
+      建议将本目录页添加到手机或电脑浏览器收藏夹，每次上线新的周末自学模块时刷新即可看到最新入口。
+    </footer>
+  </div>
+
+  <!-- 学生收藏与使用指南弹窗 -->
+  <div class="modal-backdrop" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="tipsTitle">📱 学生收藏与使用小贴士</h2>
+        <button type="button" class="modal-close" data-close="tipsModal">×</button>
+      </div>
+      <ol class="tips-list">
+        <li><b>周末自学只需收藏这一个网址：</b>所有已上线和后续新增的居家自学平台都会第一时间汇总在这里。</li>
+        <li><b>手机 / iPad 推荐使用系统浏览器：</b>在微信里打开时，可点右上角「···」选择「在浏览器中打开」，发音跟读、限时自测与字帖/Word 清单下载体验更稳定。</li>
+        <li><b>推荐周末充电节奏：</b>先用「课本词海随身听」磨耳朵背课内词，再进「词汇进阶能量站」扩容生词，用「周末提分刷题馆」限时检验，再去「妙笔写作灵感屋」积累应用文与读后续写高分句，最后在「高分英语练字坊」练 10 分钟衡水体卷面书写。</li>
+      </ol>
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button type="button" class="btn-primary" data-close="tipsModal">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 老师新增网页代码生成助手弹窗 -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="addTitle">➕ 老师新增网页入口助手</h2>
+        <button type="button" class="modal-close" data-close="addModal">×</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+        填好下方信息，点击「复制配置行」，再打开 GitHub 里的 <code>index.html</code> 粘贴到 <code>PAGES_DATA</code> 列表中保存即可生效。
+      </p>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fUnit">所属单元</label>
+          <input type="text" id="fUnit" value="Unit 5" placeholder="例如：Unit 5" />
+        </div>
+        <div class="form-field">
+          <label for="fCat">类型分类</label>
+          <select id="fCat">
+            <option value="同步词海">同步词海</option>
+            <option value="提分刷题">提分刷题</option>
+            <option value="词汇扩容">词汇扩容</option>
+            <option value="作文提分">作文提分</option>
+            <option value="卷面书写">卷面书写</option>
+            <option value="专项冲刺">专项冲刺</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="fTitle">网页标题</label>
+          <input type="text" id="fTitle" value="高分英语练字坊" placeholder="例如：高分英语练字坊" />
+        </div>
+        <div class="form-field full">
+          <label for="fFile">上传到 GitHub 的文件名（需完全一致，建议无空格）</label>
+          <input type="text" id="fFile" value="handwriting_studio.html" placeholder="例如：handwriting_studio.html" />
+        </div>
+        <div class="form-field full">
+          <label for="fDesc">简短说明</label>
+          <input type="text" id="fDesc" value="支持衡水体规范字帖临摹、四线三格书写示范与打印练习。" />
+        </div>
+        <div class="form-field">
+          <label for="fTags">标签（用中文逗号隔开）</label>
+          <input type="text" id="fTags" value="衡水体字帖，卷面提分，书写打卡" />
+        </div>
+        <div class="form-field">
+          <label for="fDate">更新日期</label>
+          <input type="text" id="fDate" value="2026-12-01" />
+        </div>
+      </div>
+
+      <div class="code-box" id="generatedSnippet"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnPreviewAdd">👀 临时预览卡片</button>
+        <button type="button" class="btn-primary" id="btnCopySnippet">📋 一键复制配置行</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       📌 老师日常维护区（五大平台约定文件名如下，上传后只需把 status 改成 "ready"）：
+       1. 🎧 课本词海随身听   -> textbook_vocab.html      （已上线）
+       2. 🎯 周末提分刷题馆   -> weekend_quiz.html        （上传后将下方 status: "soon" 改为 "ready"）
+       3. 🚀 词汇进阶能量站   -> vocab_boost.html         （上传后将下方 status: "soon" 改为 "ready"）
+       4. 📝 妙笔写作灵感屋   -> writing_boost.html       （上传后将下方 status: "soon" 改为 "ready"）
+       5. ✍️ 高分英语练字坊   -> handwriting_studio.html  （上传后将下方 status: "soon" 改为 "ready"）
+       👉 如需新增第 6 个及以上平台：点击网页右上角「➕ 老师新增网页助手」生成配置行并粘贴到下方数组末尾。
+       ========================================================================= */
+    const PAGES_DATA = [
+      {
+        id: "textbook-vocab",
+        unit: "课内同步",
+        category: "同步词海",
+        title: "🎧 课本词海随身听",
+        desc: "紧扣高中英语课本同步单元词汇，支持真人发音连续跟读、词义精讲、词卡背记通关与 Word 默写清单导出，周末磨耳朵背词更轻松。",
+        file: "textbook_vocab.html",
+        tags: ["课本同步词表", "真人连续跟读", "背记通关", "Word 默写"],
+        date: "2026-12-01",
+        status: "ready"
+      },
+      {
+        id: "quiz-boost",
+        unit: "周末自测",
+        category: "提分刷题",
+        title: "🎯 周末提分刷题馆",
+        desc: "专为周末居家自主检测打造，支持限时刷题、自动判分、逐题依据定位解析与错题复盘，帮你在家高效查漏补缺。",
+        file: "weekend_quiz.html",
+        tags: ["限时自测", "实时判分", "错题复盘"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 weekend_quiz.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "vocab-boost",
+        unit: "进阶拓展",
+        category: "词汇扩容",
+        title: "🚀 词汇进阶能量站",
+        desc: "精选课标高频词与考场核心短语，结合派生词拓展、翻转词卡与听音闯关挑战，让周末词汇量稳步进阶。",
+        file: "vocab_boost.html",
+        tags: ["高频词扩容", "派生词拓展", "闯关打卡"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 vocab_boost.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "writing-boost",
+        unit: "写作进阶",
+        category: "作文提分",
+        title: "📝 妙笔写作灵感屋",
+        desc: "聚焦高考应用文高分框架与读后续写情节构思，涵盖情绪动作描写升级、亮眼句型仿写与范文精讲，周末在家轻松练出考场高分作文。",
+        file: "writing_boost.html",
+        tags: ["应用文模板", "读后续写", "动作心理描写", "高分句型"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 writing_boost.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "handwriting-studio",
+        unit: "卷面加分",
+        category: "卷面书写",
+        title: "✍️ 高分英语练字坊",
+        desc: "提供规范衡水体英语书写示范、四线三格描红临摹与作文高分金句字帖，周末每天练字 10 分钟，稳稳拿下卷面印象分。",
+        file: "handwriting_studio.html",
+        tags: ["衡水体示范", "四线三格临摹", "作文金句字帖"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 handwriting_studio.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      }
+      /* 👇 以后新增已上线网页时，只需复制下面这一段并修改内容即可（记得在上一项大括号后面加逗号 ,）：
+      ,
+      {
+        id: "reading-sprint-1",
+        unit: "专项冲刺",
+        category: "专项冲刺",
+        title: "📖 阅读满分冲刺营",
+        desc: "聚焦主旨大意、推理判断与细节定位核心解题技巧。",
+        file: "reading_sprint_1.html",
+        tags: ["阅读冲刺", "题型技巧"],
+        date: "2026-12-08",
+        status: "ready"
+      }
+      */
+    ];
+
+    const CATEGORIES = ["全部", "同步词海", "提分刷题", "词汇扩容", "作文提分", "卷面书写", "专项冲刺"];
+
+    const state = {
+      items: PAGES_DATA.slice(),
+      search: "",
+      unit: "全部单元",
+      category: "全部"
+    };
+
+    const els = {
+      heroStats: document.getElementById("heroStats"),
+      searchInput: document.getElementById("searchInput"),
+      btnClearSearch: document.getElementById("btnClearSearch"),
+      unitSelect: document.getElementById("unitSelect"),
+      categoryBar: document.getElementById("categoryBar"),
+      resultSummary: document.getElementById("resultSummary"),
+      cardGrid: document.getElementById("cardGrid"),
+      tipsModal: document.getElementById("tipsModal"),
+      addModal: document.getElementById("addModal"),
+      generatedSnippet: document.getElementById("generatedSnippet"),
+      toast: document.getElementById("toast")
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function renderStats() {
+      const readyCount = state.items.filter(i => i.status !== "soon").length;
+      const soonCount = state.items.filter(i => i.status === "soon").length;
+      const cats = new Set(state.items.map(i => i.category));
+      els.heroStats.innerHTML =
+        `<span class="stat-pill">✅ 已上线 ${readyCount} 个自学网页</span>` +
+        `<span class="stat-pill">🚀 筹备中 ${soonCount} 个提分平台</span>` +
+        `<span class="stat-pill">🗂️ ${cats.size} 大自学板块</span>`;
+    }
+
+    function renderUnitSelect() {
+      const units = ["全部单元", ...Array.from(new Set(state.items.map(i => i.unit)))];
+      if (!units.includes(state.unit)) state.unit = "全部单元";
+      els.unitSelect.innerHTML = units
+        .map(u => `<option value="${escapeHtml(u)}"${u === state.unit ? " selected" : ""}>${escapeHtml(u)}</option>`)
+        .join("");
+    }
+
+    function renderCategories() {
+      els.categoryBar.innerHTML =
+        `<span class="filter-label">分类：</span>` +
+        CATEGORIES.map(cat => {
+          const active = cat === state.category ? " active" : "";
+          return `<button type="button" class="pill-btn${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        }).join("");
+    }
+
+    function getFilteredItems() {
+      const kw = state.search.trim().toLowerCase();
+      return state.items.filter(item => {
+        if (state.unit !== "全部单元" && item.unit !== state.unit) return false;
+        if (state.category !== "全部" && item.category !== state.category) return false;
+        if (!kw) return true;
+        const haystack = [
+          item.unit,
+          item.category,
+          item.title,
+          item.desc,
+          item.file,
+          ...(item.tags || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(kw);
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredItems();
+      els.resultSummary.innerHTML = `共显示 <b>${list.length}</b> / ${state.items.length} 个学习网页`;
+
+      if (!list.length) {
+        els.cardGrid.innerHTML = `
+          <div class="empty-box">
+            <div style="font-size: 2rem; margin-bottom: 6px;">🔎</div>
+            <div>没有找到匹配的讲评网页，换个关键词或重置筛选试试。</div>
+            <button type="button" id="btnResetFilters">重置全部筛选</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("btnResetFilters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.search = "";
+            state.unit = "全部单元";
+            state.category = "全部";
+            els.searchInput.value = "";
+            els.btnClearSearch.classList.remove("show");
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      els.cardGrid.innerHTML = list.map(item => {
+        const isSoon = item.status === "soon" || !item.file;
+        const actionHtml = isSoon
+          ? `<button type="button" class="btn-soon" data-soon-title="${escapeHtml(item.title)}">⏳ 即将上线</button>`
+          : `<a class="btn-enter" href="${escapeHtml(item.file)}">进入学习 →</a>`;
+        return `
+        <article class="card${isSoon ? " is-soon" : ""}">
+          <div class="card-top">
+            <span class="badge-unit">📘 ${escapeHtml(item.unit)}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${isSoon ? '<span class="badge-soon">筹备中</span>' : ""}
+              <span class="badge-cat">${escapeHtml(item.category)}</span>
+            </div>
+          </div>
+          <h2 class="card-title">${escapeHtml(item.title)}</h2>
+          <p class="card-desc">${escapeHtml(item.desc)}</p>
+          <div class="tags">
+            ${(item.tags || []).map(t => `<span class="tag"># ${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="card-foot">
+            <span class="card-meta">${isSoon ? "🚀 " : "📅 "}${escapeHtml(item.date || "最新")}</span>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderUnitSelect();
+      renderCategories();
+      renderCards();
+    }
+
+    function buildEntryFromForm() {
+      const unit = document.getElementById("fUnit").value.trim() || "Unit 5";
+      const category = document.getElementById("fCat").value.trim() || "作业讲评";
+      const title = document.getElementById("fTitle").value.trim() || "新讲评网页";
+      const file = document.getElementById("fFile").value.trim() || "new_page.html";
+      const desc = document.getElementById("fDesc").value.trim() || "英语课堂讲评与自学网页。";
+      const tagsRaw = document.getElementById("fTags").value.trim();
+      const tags = tagsRaw ? tagsRaw.split(/[，,、\s]+/).filter(Boolean) : ["英语讲评"];
+      const date = document.getElementById("fDate").value.trim() || "2026-12-01";
+      return {
+        id: "page-" + Date.now().toString(36),
+        unit,
+        category,
+        title,
+        desc,
+        file,
+        tags,
+        date,
+        status: "ready"
+      };
+    }
+
+    function updateSnippet() {
+      const obj = buildEntryFromForm();
+      const snippet = `,\n${JSON.stringify(obj, null, 2)}`;
+      els.generatedSnippet.textContent = snippet;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("✅ 已复制！请粘贴到 GitHub 的 index.html 中保存");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ 已复制！请粘贴到 GitHub 的 index.html 中保存");
+      } catch (err) {
+        showToast("请手动选中上方黑色代码块复制");
+      }
+      ta.remove();
+    }
+
+    // Event bindings
+    els.searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      els.btnClearSearch.classList.toggle("show", state.search.length > 0);
+      renderCards();
+    });
+
+    els.btnClearSearch.addEventListener("click", () => {
+      state.search = "";
+      els.searchInput.value = "";
+      els.btnClearSearch.classList.remove("show");
+      renderCards();
+      els.searchInput.focus();
+    });
+
+    els.unitSelect.addEventListener("change", e => {
+      state.unit = e.target.value;
+      renderCards();
+    });
+
+    els.categoryBar.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderCards();
+    });
+
+    document.getElementById("btnTips").addEventListener("click", () => {
+      els.tipsModal.classList.add("open");
+    });
+
+    document.getElementById("btnAddHelper").addEventListener("click", () => {
+      updateSnippet();
+      els.addModal.classList.add("open");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.close);
+        if (target) target.classList.remove("open");
+      });
+    });
+
+    [els.tipsModal, els.addModal].forEach(modal => {
+      modal.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+
+    ["fUnit", "fCat", "fTitle", "fFile", "fDesc", "fTags", "fDate"].forEach(id => {
+      const input = document.getElementById(id);
+      if (input) input.addEventListener("input", updateSnippet);
+    });
+
+    document.getElementById("btnCopySnippet").addEventListener("click", () => {
+      updateSnippet();
+      copyText(els.generatedSnippet.textContent);
+    });
+
+    document.getElementById("btnPreviewAdd").addEventListener("click", () => {
+      const entry = buildEntryFromForm();
+      state.items.unshift(entry);
+      els.addModal.classList.remove("open");
+      renderAll();
+      showToast("👀 已在当前页面临时预览该卡片（永久生效需粘贴到 index.html）");
+    });
+
+    els.cardGrid.addEventListener("click", e => {
+      const soonBtn = e.target.closest("[data-soon-title]");
+      if (!soonBtn) return;
+      showToast(`🚀「${soonBtn.dataset.soonTitle}」正在制作中，上线后即可直接点击进入！`);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
