@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周末英语充电站 · 居家自学总目录</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-soft: #eef6f2;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #d8e5df;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #e6f6f0 0%, var(--bg) 48%, #f8fafc 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding-bottom: 56px;
+    }
+
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 18px 0;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 58%, #14b8a6 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 28px 28px 24px;
+      box-shadow: 0 14px 34px rgba(15, 118, 110, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 640px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-glass {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+      backdrop-filter: blur(6px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .hero-stats {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Controls Bar */
+    .controls {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1 1 260px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 38px 11px 40px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfa;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: #e2e8f0;
+      color: #475569;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-btn.show {
+      display: inline-flex;
+    }
+
+    .unit-select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfa;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .unit-select:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.24);
+    }
+
+    /* Section Header */
+    .result-bar {
+      margin: 22px 2px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .result-bar b {
+      color: var(--primary-dark);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #99d5c9;
+      box-shadow: 0 14px 30px rgba(15, 118, 110, 0.13);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-unit {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      border: 1px solid #b8e3d8;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .badge-cat {
+      background: var(--accent-soft);
+      color: #92400e;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.76rem;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-foot {
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #115e59;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .btn-enter:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .card.is-soon {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border-style: dashed;
+      border-color: #cbd5e1;
+    }
+
+    .badge-soon {
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .btn-soon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-soon:hover {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-box button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--primary);
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 400;
+      backdrop-filter: blur(3px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.25);
+      padding: 22px 24px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      border: none;
+      background: #f1f5f9;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: #475569;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .form-field input,
+    .form-field select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: var(--primary);
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 10px 0 14px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tips-list {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 500;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 36px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 22px 18px;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==================== 学生登录拦截门 ==================== */
+    .login-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: radial-gradient(circle at top right, #ccfbf1 0%, #f0fdfa 40%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .login-gate.hidden { display: none; }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 28px 26px;
+      box-shadow: 0 20px 50px rgba(15, 118, 110, 0.14);
+      text-align: center;
+    }
+    .login-logo {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      font-size: 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.25);
+    }
+    .login-card h2 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+    .login-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+    }
+    .login-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .login-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfa;
+      font-size: 0.96rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .login-group input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .login-err {
+      min-height: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #dc2626;
+      text-align: center;
+    }
+    .btn-login-submit {
+      width: 100%;
+      border: none;
+      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #115e59;
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .btn-login-submit:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .login-foot {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .btn-text-link {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .btn-text-link:hover { background: var(--surface-soft); }
+
+    #mainApp.locked { display: none; }
+
+    /* 用户信息条 */
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* ==================== 老师后台弹窗 ==================== */
+    .modal.modal-wide { max-width: 860px; }
+    .admin-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+    .admin-kpi {
+      background: var(--surface-soft);
+      border: 1px solid #cce7df;
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .admin-kpi .k-val { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); }
+    .admin-kpi .k-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-weight: 600; }
+    .sync-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 12px;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .sync-banner.cloud-ok {
+      background: #dcfce7;
+      border-color: #bbf7d0;
+      color: #166534;
+    }
+    .admin-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .admin-toolbar input, .admin-toolbar select {
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .admin-table-wrap {
+      max-height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+    .admin-table th, .admin-table td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .admin-table th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      z-index: 1;
+    }
+    .status-dot {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .status-dot.yes { background: #dcfce7; color: #166534; }
+    .status-dot.no { background: #f1f5f9; color: #64748b; }
+    .cloud-guide-box {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      line-height: 1.65;
+    }
+    .cloud-guide-box.open { display: block; }
+    @media (max-width: 640px) {
+      .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+  </style>
+</head>
+<body>
+  <!-- 学生登录拦截门 -->
+  <div class="login-gate" id="loginGate" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="login-card">
+      <div class="login-logo">🌿</div>
+      <h2 id="loginTitle">周末英语充电站 · 学生登录</h2>
+      <p class="login-sub">请输入你的<strong>准考证号</strong>和<strong>姓名</strong>，验证后进入自学总目录（海创15班 / 海创18班）</p>
+      <form class="login-form" id="studentLoginForm" autocomplete="off">
+        <div class="login-group">
+          <label for="inpExamId">准考证号</label>
+          <input type="text" id="inpExamId" placeholder="例如：13331849" inputmode="numeric" required />
+        </div>
+        <div class="login-group">
+          <label for="inpStuName">学生姓名</label>
+          <input type="text" id="inpStuName" placeholder="请输入完整中文姓名" required />
+        </div>
+        <div class="login-err" id="loginErr"></div>
+        <button type="submit" class="btn-login-submit">🔓 验证并进入学习</button>
+      </form>
+      <div class="login-foot">
+        <span>已录入 95 位同学名单</span>
+        <button type="button" class="btn-text-link" id="btnOpenAdminFromGate">👩‍🏫 老师后台入口</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="mainApp" class="locked">
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>🌿 周末英语充电站 · 居家自学总目录</h1>
+          <p>周末在家收藏这一个网址，随时打卡「课本词海随身听」「周末提分刷题馆」「词汇进阶能量站」「妙笔写作灵感屋」与「高分英语练字坊」，轻松完成居家自学。</p>
+        </div>
+        <div class="hero-actions">
+          <span class="user-pill" id="currentUserPill">👤 未登录</span>
+          <button type="button" class="btn-glass" id="btnTips">📱 使用指南</button>
+          <button type="button" class="btn-glass" id="btnAdminPanel">👩‍🏫 老师后台</button>
+          <button type="button" class="btn-glass" id="btnAddHelper">➕ 新增网页</button>
+          <button type="button" class="btn-glass" id="btnLogout">🚪 退出</button>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </header>
+
+    <section class="controls" aria-label="筛选与搜索">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="搜索平台或学习目标（如：随身听、刷题馆、读后续写、应用文、练字坊）..." />
+          <button type="button" class="clear-btn" id="btnClearSearch" aria-label="清空搜索">×</button>
+        </div>
+        <select id="unitSelect" class="unit-select" aria-label="按单元筛选"></select>
+      </div>
+      <div class="filter-row" id="categoryBar"></div>
+    </section>
+
+    <div class="result-bar">
+      <span id="resultSummary">共显示 <b>0</b> 个学习网页</span>
+      <span>💡 点击卡片右下角按钮即可进入对应自学平台</span>
+    </div>
+
+    <main class="grid" id="cardGrid"></main>
+
+    <footer>
+      建议将本目录页添加到手机或电脑浏览器收藏夹，每次上线新的周末自学模块时刷新即可看到最新入口。
+    </footer>
+  </div>
+
+  </div><!-- /#mainApp -->
+
+  <!-- 👩‍🏫 老师后台登录与查看弹窗 -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2 id="adminTitle">👩‍🏫 老师后台 · 学生登录统计</h2>
+        <button type="button" class="modal-close" data-close="adminModal">×</button>
+      </div>
+
+      <!-- 阶段一：老师账号密码验证 -->
+      <div id="adminAuthView">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:14px;">
+          请输入老师后台账号和密码查看全班登录名单（默认账号 <code>teacher</code>，密码 <code>en2026</code>，可在代码中自行修改）。
+        </p>
+        <form id="adminLoginForm" class="login-form" style="max-width:380px;margin:0 auto;">
+          <div class="login-group">
+            <label for="inpAdminUser">老师账号</label>
+            <input type="text" id="inpAdminUser" placeholder="默认：teacher" required />
+          </div>
+          <div class="login-group">
+            <label for="inpAdminPass">后台密码</label>
+            <input type="password" id="inpAdminPass" placeholder="请输入后台密码" required />
+          </div>
+          <div class="login-err" id="adminErr"></div>
+          <button type="submit" class="btn-login-submit">🔐 登录老师后台</button>
+        </form>
+      </div>
+
+      <!-- 阶段二：老师后台数据面板 -->
+      <div id="adminDashView" style="display:none;">
+        <div class="sync-banner" id="syncBanner">
+          <span id="syncStatusText">💻 当前为本机演示模式：仅显示本设备登录记录。配置免费 Supabase 后即可实时查看所有学生在家登录记录。</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.8rem;" id="btnRefreshCloud">🔄 刷新数据</button>
+            <button type="button" class="btn-secondary" style="padding:5px 10px;font-size:0.8rem;" id="btnToggleCloudGuide">⚙️ 云端配置说明</button>
+          </div>
+        </div>
+
+        <div class="cloud-guide-box" id="cloudGuideBox">
+          <strong>☁️ 如何 3 分钟开启跨设备云端统计（免费 Supabase 方案）：</strong>
+          <ol style="padding-left:18px;margin:6px 0 8px;">
+            <li>访问 <code>supabase.com</code> 注册免费账号并新建项目（New Project）。</li>
+            <li>进入左侧 <b>SQL Editor</b>，粘贴下方建表语句并点击 <b>Run</b>。</li>
+            <li>进入 <b>Project Settings → API</b>，复制 <code>Project URL</code> 和 <code>anon public key</code>，填到本 HTML 文件顶部 <code>CLOUD_CONFIG</code> 中并重新上传到 GitHub 即可！</li>
+          </ol>
+          <div class="code-box" id="sqlSnippetBox" style="margin:6px 0;">create table login_logs (
+  id bigint generated by default as identity primary key,
+  exam_id text not null,
+  student_name text not null,
+  class_name text not null,
+  login_time timestamptz default now(),
+  device text
+);
+alter table login_logs enable row level security;
+create policy "allow_insert" on login_logs for insert to anon with check (true);
+create policy "allow_select" on login_logs for select to anon using (true);</div>
+          <button type="button" class="btn-primary" style="padding:6px 12px;font-size:0.8rem;" id="btnCopySql">📋 复制建表 SQL</button>
+        </div>
+
+        <div class="admin-kpi-grid" id="adminKpis"></div>
+
+        <div class="admin-toolbar">
+          <select id="adminClassFilter">
+            <option value="ALL">全部班级</option>
+            <option value="海创15班">海创15班</option>
+            <option value="海创18班">海创18班</option>
+          </select>
+          <select id="adminStatusFilter">
+            <option value="ALL">全部状态</option>
+            <option value="YES">✅ 已登录</option>
+            <option value="NO">⏳ 未登录</option>
+          </select>
+          <input type="text" id="adminSearchInput" placeholder="搜索姓名或准考证号..." style="flex:1;min-width:150px;" />
+        </div>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>班级</th>
+                <th>准考证号</th>
+                <th>姓名</th>
+                <th>状态</th>
+                <th>次数</th>
+                <th>最近登录时间</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="modal-actions" style="justify-content:space-between;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="btnTeacherEnterSite">👀 以老师身份进入目录</button>
+            <button type="button" class="btn-secondary" id="btnClearLocalLogs">🗑️ 清空本机记录</button>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="btnCopyUnlogged">📋 复制未登录名单</button>
+            <button type="button" class="btn-primary" id="btnExportCsv">📥 导出统计表 (CSV)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 学生收藏与使用指南弹窗 -->
+  <div class="modal-backdrop" id="tipsModal" role="dialog" aria-modal="true" aria-labelledby="tipsTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="tipsTitle">📱 学生收藏与使用小贴士</h2>
+        <button type="button" class="modal-close" data-close="tipsModal">×</button>
+      </div>
+      <ol class="tips-list">
+        <li><b>周末自学只需收藏这一个网址：</b>所有已上线和后续新增的居家自学平台都会第一时间汇总在这里。</li>
+        <li><b>手机 / iPad 推荐使用系统浏览器：</b>在微信里打开时，可点右上角「···」选择「在浏览器中打开」，发音跟读、限时自测与字帖/Word 清单下载体验更稳定。</li>
+        <li><b>推荐周末充电节奏：</b>先用「课本词海随身听」磨耳朵背课内词，再进「词汇进阶能量站」扩容生词，用「周末提分刷题馆」限时检验，再去「妙笔写作灵感屋」积累应用文与读后续写高分句，最后在「高分英语练字坊」练 10 分钟衡水体卷面书写。</li>
+      </ol>
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button type="button" class="btn-primary" data-close="tipsModal">我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 老师新增网页代码生成助手弹窗 -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="addTitle">➕ 老师新增网页入口助手</h2>
+        <button type="button" class="modal-close" data-close="addModal">×</button>
+      </div>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 12px;">
+        填好下方信息，点击「复制配置行」，再打开 GitHub 里的 <code>index.html</code> 粘贴到 <code>PAGES_DATA</code> 列表中保存即可生效。
+      </p>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="fUnit">所属单元</label>
+          <input type="text" id="fUnit" value="Unit 5" placeholder="例如：Unit 5" />
+        </div>
+        <div class="form-field">
+          <label for="fCat">类型分类</label>
+          <select id="fCat">
+            <option value="同步词海">同步词海</option>
+            <option value="提分刷题">提分刷题</option>
+            <option value="词汇扩容">词汇扩容</option>
+            <option value="作文提分">作文提分</option>
+            <option value="卷面书写">卷面书写</option>
+            <option value="专项冲刺">专项冲刺</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="fTitle">网页标题</label>
+          <input type="text" id="fTitle" value="高分英语练字坊" placeholder="例如：高分英语练字坊" />
+        </div>
+        <div class="form-field full">
+          <label for="fFile">上传到 GitHub 的文件名（需完全一致，建议无空格）</label>
+          <input type="text" id="fFile" value="handwriting_studio.html" placeholder="例如：handwriting_studio.html" />
+        </div>
+        <div class="form-field full">
+          <label for="fDesc">简短说明</label>
+          <input type="text" id="fDesc" value="支持衡水体规范字帖临摹、四线三格书写示范与打印练习。" />
+        </div>
+        <div class="form-field">
+          <label for="fTags">标签（用中文逗号隔开）</label>
+          <input type="text" id="fTags" value="衡水体字帖，卷面提分，书写打卡" />
+        </div>
+        <div class="form-field">
+          <label for="fDate">更新日期</label>
+          <input type="text" id="fDate" value="2026-12-01" />
+        </div>
+      </div>
+
+      <div class="code-box" id="generatedSnippet"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btnPreviewAdd">👀 临时预览卡片</button>
+        <button type="button" class="btn-primary" id="btnCopySnippet">📋 一键复制配置行</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       📌 老师日常维护区（五大平台约定文件名如下，上传后只需把 status 改成 "ready"）：
+       1. 🎧 课本词海随身听   -> textbook_vocab.html      （已上线）
+       2. 🎯 周末提分刷题馆   -> weekend_quiz.html        （上传后将下方 status: "soon" 改为 "ready"）
+       3. 🚀 词汇进阶能量站   -> vocab_boost.html         （上传后将下方 status: "soon" 改为 "ready"）
+       4. 📝 妙笔写作灵感屋   -> writing_boost.html       （上传后将下方 status: "soon" 改为 "ready"）
+       5. ✍️ 高分英语练字坊   -> handwriting_studio.html  （上传后将下方 status: "soon" 改为 "ready"）
+       👉 如需新增第 6 个及以上平台：点击网页右上角「➕ 老师新增网页助手」生成配置行并粘贴到下方数组末尾。
+       ========================================================================= */
+    const PAGES_DATA = [
+      {
+        id: "textbook-vocab",
+        unit: "课内同步",
+        category: "同步词海",
+        title: "🎧 课本词海随身听",
+        desc: "紧扣高中英语课本同步单元词汇，支持真人发音连续跟读、词义精讲、词卡背记通关与 Word 默写清单导出，周末磨耳朵背词更轻松。",
+        file: "textbook_vocab.html",
+        tags: ["课本同步词表", "真人连续跟读", "背记通关", "Word 默写"],
+        date: "2026-12-01",
+        status: "ready"
+      },
+      {
+        id: "quiz-boost",
+        unit: "周末自测",
+        category: "提分刷题",
+        title: "🎯 周末提分刷题馆",
+        desc: "专为周末居家自主检测打造，支持限时刷题、自动判分、逐题依据定位解析与错题复盘，帮你在家高效查漏补缺。",
+        file: "weekend_quiz.html",
+        tags: ["限时自测", "实时判分", "错题复盘"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 weekend_quiz.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "vocab-boost",
+        unit: "进阶拓展",
+        category: "词汇扩容",
+        title: "🚀 词汇进阶能量站",
+        desc: "精选课标高频词与考场核心短语，结合派生词拓展、翻转词卡与听音闯关挑战，让周末词汇量稳步进阶。",
+        file: "vocab_boost.html",
+        tags: ["高频词扩容", "派生词拓展", "闯关打卡"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 vocab_boost.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "writing-boost",
+        unit: "写作进阶",
+        category: "作文提分",
+        title: "📝 妙笔写作灵感屋",
+        desc: "聚焦高考应用文高分框架与读后续写情节构思，涵盖情绪动作描写升级、亮眼句型仿写与范文精讲，周末在家轻松练出考场高分作文。",
+        file: "writing_boost.html",
+        tags: ["应用文模板", "读后续写", "动作心理描写", "高分句型"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 writing_boost.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      },
+      {
+        id: "handwriting-studio",
+        unit: "卷面加分",
+        category: "卷面书写",
+        title: "✍️ 高分英语练字坊",
+        desc: "提供规范衡水体英语书写示范、四线三格描红临摹与作文高分金句字帖，周末每天练字 10 分钟，稳稳拿下卷面印象分。",
+        file: "handwriting_studio.html",
+        tags: ["衡水体示范", "四线三格临摹", "作文金句字帖"],
+        date: "即将上线",
+        status: "soon" // ✅ 上传 handwriting_studio.html 后，把这里的 "soon" 改为 "ready" 即可开放
+      }
+      /* 👇 以后新增已上线网页时，只需复制下面这一段并修改内容即可（记得在上一项大括号后面加逗号 ,）：
+      ,
+      {
+        id: "reading-sprint-1",
+        unit: "专项冲刺",
+        category: "专项冲刺",
+        title: "📖 阅读满分冲刺营",
+        desc: "聚焦主旨大意、推理判断与细节定位核心解题技巧。",
+        file: "reading_sprint_1.html",
+        tags: ["阅读冲刺", "题型技巧"],
+        date: "2026-12-08",
+        status: "ready"
+      }
+      */
+    ];
+
+    const CATEGORIES = ["全部", "同步词海", "提分刷题", "词汇扩容", "作文提分", "卷面书写", "专项冲刺"];
+
+    const state = {
+      items: PAGES_DATA.slice(),
+      search: "",
+      unit: "全部单元",
+      category: "全部"
+    };
+
+    const els = {
+      heroStats: document.getElementById("heroStats"),
+      searchInput: document.getElementById("searchInput"),
+      btnClearSearch: document.getElementById("btnClearSearch"),
+      unitSelect: document.getElementById("unitSelect"),
+      categoryBar: document.getElementById("categoryBar"),
+      resultSummary: document.getElementById("resultSummary"),
+      cardGrid: document.getElementById("cardGrid"),
+      tipsModal: document.getElementById("tipsModal"),
+      addModal: document.getElementById("addModal"),
+      generatedSnippet: document.getElementById("generatedSnippet"),
+      toast: document.getElementById("toast")
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function renderStats() {
+      const readyCount = state.items.filter(i => i.status !== "soon").length;
+      const soonCount = state.items.filter(i => i.status === "soon").length;
+      const cats = new Set(state.items.map(i => i.category));
+      els.heroStats.innerHTML =
+        `<span class="stat-pill">✅ 已上线 ${readyCount} 个自学网页</span>` +
+        `<span class="stat-pill">🚀 筹备中 ${soonCount} 个提分平台</span>` +
+        `<span class="stat-pill">🗂️ ${cats.size} 大自学板块</span>`;
+    }
+
+    function renderUnitSelect() {
+      const units = ["全部单元", ...Array.from(new Set(state.items.map(i => i.unit)))];
+      if (!units.includes(state.unit)) state.unit = "全部单元";
+      els.unitSelect.innerHTML = units
+        .map(u => `<option value="${escapeHtml(u)}"${u === state.unit ? " selected" : ""}>${escapeHtml(u)}</option>`)
+        .join("");
+    }
+
+    function renderCategories() {
+      els.categoryBar.innerHTML =
+        `<span class="filter-label">分类：</span>` +
+        CATEGORIES.map(cat => {
+          const active = cat === state.category ? " active" : "";
+          return `<button type="button" class="pill-btn${active}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+        }).join("");
+    }
+
+    function getFilteredItems() {
+      const kw = state.search.trim().toLowerCase();
+      return state.items.filter(item => {
+        if (state.unit !== "全部单元" && item.unit !== state.unit) return false;
+        if (state.category !== "全部" && item.category !== state.category) return false;
+        if (!kw) return true;
+        const haystack = [
+          item.unit,
+          item.category,
+          item.title,
+          item.desc,
+          item.file,
+          ...(item.tags || [])
+        ].join(" ").toLowerCase();
+        return haystack.includes(kw);
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredItems();
+      els.resultSummary.innerHTML = `共显示 <b>${list.length}</b> / ${state.items.length} 个学习网页`;
+
+      if (!list.length) {
+        els.cardGrid.innerHTML = `
+          <div class="empty-box">
+            <div style="font-size: 2rem; margin-bottom: 6px;">🔎</div>
+            <div>没有找到匹配的讲评网页，换个关键词或重置筛选试试。</div>
+            <button type="button" id="btnResetFilters">重置全部筛选</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("btnResetFilters");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => {
+            state.search = "";
+            state.unit = "全部单元";
+            state.category = "全部";
+            els.searchInput.value = "";
+            els.btnClearSearch.classList.remove("show");
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      els.cardGrid.innerHTML = list.map(item => {
+        const isSoon = item.status === "soon" || !item.file;
+        const actionHtml = isSoon
+          ? `<button type="button" class="btn-soon" data-soon-title="${escapeHtml(item.title)}">⏳ 即将上线</button>`
+          : `<a class="btn-enter" href="${escapeHtml(item.file)}">进入学习 →</a>`;
+        return `
+        <article class="card${isSoon ? " is-soon" : ""}">
+          <div class="card-top">
+            <span class="badge-unit">📘 ${escapeHtml(item.unit)}</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              ${isSoon ? '<span class="badge-soon">筹备中</span>' : ""}
+              <span class="badge-cat">${escapeHtml(item.category)}</span>
+            </div>
+          </div>
+          <h2 class="card-title">${escapeHtml(item.title)}</h2>
+          <p class="card-desc">${escapeHtml(item.desc)}</p>
+          <div class="tags">
+            ${(item.tags || []).map(t => `<span class="tag"># ${escapeHtml(t)}</span>`).join("")}
+          </div>
+          <div class="card-foot">
+            <span class="card-meta">${isSoon ? "🚀 " : "📅 "}${escapeHtml(item.date || "最新")}</span>
+            ${actionHtml}
+          </div>
+        </article>
+      `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderUnitSelect();
+      renderCategories();
+      renderCards();
+    }
+
+    function buildEntryFromForm() {
+      const unit = document.getElementById("fUnit").value.trim() || "Unit 5";
+      const category = document.getElementById("fCat").value.trim() || "作业讲评";
+      const title = document.getElementById("fTitle").value.trim() || "新讲评网页";
+      const file = document.getElementById("fFile").value.trim() || "new_page.html";
+      const desc = document.getElementById("fDesc").value.trim() || "英语课堂讲评与自学网页。";
+      const tagsRaw = document.getElementById("fTags").value.trim();
+      const tags = tagsRaw ? tagsRaw.split(/[，,、\s]+/).filter(Boolean) : ["英语讲评"];
+      const date = document.getElementById("fDate").value.trim() || "2026-12-01";
+      return {
+        id: "page-" + Date.now().toString(36),
+        unit,
+        category,
+        title,
+        desc,
+        file,
+        tags,
+        date,
+        status: "ready"
+      };
+    }
+
+    function updateSnippet() {
+      const obj = buildEntryFromForm();
+      const snippet = `,\n${JSON.stringify(obj, null, 2)}`;
+      els.generatedSnippet.textContent = snippet;
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast("✅ 已复制！请粘贴到 GitHub 的 index.html 中保存");
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ 已复制！请粘贴到 GitHub 的 index.html 中保存");
+      } catch (err) {
+        showToast("请手动选中上方黑色代码块复制");
+      }
+      ta.remove();
+    }
+
+    // Event bindings
+    els.searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      els.btnClearSearch.classList.toggle("show", state.search.length > 0);
+      renderCards();
+    });
+
+    els.btnClearSearch.addEventListener("click", () => {
+      state.search = "";
+      els.searchInput.value = "";
+      els.btnClearSearch.classList.remove("show");
+      renderCards();
+      els.searchInput.focus();
+    });
+
+    els.unitSelect.addEventListener("change", e => {
+      state.unit = e.target.value;
+      renderCards();
+    });
+
+    els.categoryBar.addEventListener("click", e => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderCards();
+    });
+
+    document.getElementById("btnTips").addEventListener("click", () => {
+      els.tipsModal.classList.add("open");
+    });
+
+    document.getElementById("btnAddHelper").addEventListener("click", () => {
+      updateSnippet();
+      els.addModal.classList.add("open");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.close);
+        if (target) target.classList.remove("open");
+      });
+    });
+
+    [els.tipsModal, els.addModal].forEach(modal => {
+      modal.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.remove("open");
+      });
+    });
+
+    ["fUnit", "fCat", "fTitle", "fFile", "fDesc", "fTags", "fDate"].forEach(id => {
+      const input = document.getElementById(id);
+      if (input) input.addEventListener("input", updateSnippet);
+    });
+
+    document.getElementById("btnCopySnippet").addEventListener("click", () => {
+      updateSnippet();
+      copyText(els.generatedSnippet.textContent);
+    });
+
+    document.getElementById("btnPreviewAdd").addEventListener("click", () => {
+      const entry = buildEntryFromForm();
+      state.items.unshift(entry);
+      els.addModal.classList.remove("open");
+      renderAll();
+      showToast("👀 已在当前页面临时预览该卡片（永久生效需粘贴到 index.html）");
+    });
+
+    els.cardGrid.addEventListener("click", e => {
+      const soonBtn = e.target.closest("[data-soon-title]");
+      if (!soonBtn) return;
+      showToast(`🚀「${soonBtn.dataset.soonTitle}」正在制作中，上线后即可直接点击进入！`);
+    });
+
+    renderAll();
+
+    /* =========================================================================
+       🔐 老师账号配置 & 云端同步配置（老师可随时直接修改）
+       ========================================================================= */
+    const TEACHER_AUTH = {
+      username: "teacher",   // 老师后台账号
+      password: "en2026"     // 老师后台密码（建议上线前改成你自己的密码）
+    };
+
+    const CLOUD_CONFIG = {
+      // 填入你的 Supabase Project URL 和 anon key 后，所有学生在家手机/电脑登录都会实时汇总到老师后台！
+      supabaseUrl: "",       // 例如："https://xxxxxxxxxxxx.supabase.co"
+      supabaseAnonKey: "",   // 例如："eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      tableName: "login_logs"
+    };
+
+    // 已录入的海创15班 + 海创18班名单（仅含准考证号、班级、姓名，不含任何成绩）
+    const ROSTER_B64 = "W1siMTMzMzE4NDkiLCLmtbfliJsxNeePrSIsIuWQtOmbqOahkCJdLFsiMTMzMzE4MzgiLCLmtbfliJsxNeePrSIsIuayiOW9pCJdLFsiMTMzMzE5MTIiLCLmtbfliJsxNeePrSIsIuadjuiLpeiQjCJdLFsiMTMzMzE5MzMiLCLmtbfliJsxNeePrSIsIuWnnOmRq+WuhyJdLFsiMTMzMzE5MTciLCLmtbfliJsxNeePrSIsIuaxpOaAnei/nCJdLFsiMTMzMzE4NDYiLCLmtbfliJsxNeePrSIsIuWtmeedv+mYsyJdLFsiMTMzMzE4NDciLCLmtbfliJsxNeePrSIsIuS9meWlleaZlyJdLFsiMTMzMzE5MzEiLCLmtbfliJsxNeePrSIsIumZiOivreeesyJdLFsiMTMzMzE5MTAiLCLmtbfliJsxNeePrSIsIueroOehlSJdLFsiMTMzMzE4NTAiLCLmtbfliJsxNeePrSIsIuWtmeS9s+aFpyJdLFsiMTMzMzE5MTYiLCLmtbfliJsxNeePrSIsIua9mOeRnuWTsiJdLFsiMTMzMzE5MTkiLCLmtbfliJsxNeePrSIsIuWUkOaipueQqiJdLFsiMTMzMzE4NTEiLCLmtbfliJsxNeePrSIsIuaxquagqeWTsiJdLFsiMTMzMzE5MTUiLCLmtbfliJsxNeePrSIsIuaWueaMr+i9qSJdLFsiMTMzMzE4NTIiLCLmtbfliJsxNeePrSIsIuiZnua4heerpSJdLFsiMTMzMzE5MjgiLCLmtbfliJsxNeePrSIsIua9mOWmpOa7oiJdLFsiMTMzMzE5MjEiLCLmtbfliJsxNeePrSIsIuadjueOi+eljiJdLFsiMTMzMzE4NDEiLCLmtbfliJsxNeePrSIsIuadjuemueazvSJdLFsiMTMzMzE5MDkiLCLmtbfliJsxNeePrSIsIuWAquWtkOW4jCJdLFsiMTMzMzE4NTUiLCLmtbfliJsxNeePrSIsIuadjumSiui0pCJdLFsiMTMzMzE5MzUiLCLmtbfliJsxNeePrSIsIue6quiJvueQsyJdLFsiMTMzMzE5MTMiLCLmtbfliJsxNeePrSIsIuaXtuWco+adsCJdLFsiMTMzMzE4NDIiLCLmtbfliJsxNeePrSIsIueroOWNmuaWhyJdLFsiMTMzMzE5MjMiLCLmtbfliJsxNeePrSIsIuWQtOa0queFiiJdLFsiMTMzMzE5MDYiLCLmtbfliJsxNeePrSIsIuS/nuaym+eOsiJdLFsiMTMzMzE5MjkiLCLmtbfliJsxNeePrSIsIumtj+i9vueEtiJdLFsiMTMzMzE5MTEiLCLmtbfliJsxNeePrSIsIumSsemAuOaZqCJdLFsiMTMzMzE5MjAiLCLmtbfliJsxNeePrSIsIuWGr+ael+WzuyJdLFsiMTMzMzE5MzQiLCLmtbfliJsxNeePrSIsIumEouaAneixqiJdLFsiMTMzMzE4MzciLCLmtbfliJsxNeePrSIsIuiUoeS+neeEtiJdLFsiMTMzMzE5MjciLCLmtbfliJsxNeePrSIsIuaItOW9puS4gCJdLFsiMTMzMzE4NDAiLCLmtbfliJsxNeePrSIsIuadnOi+sOaxkCJdLFsiMTMzMzE5MzYiLCLmtbfliJsxNeePrSIsIumDreeOpSJdLFsiMTMzMzE4NDQiLCLmtbfliJsxNeePrSIsIuWQtOaygeWunCJdLFsiMTMzMzE4NDgiLCLmtbfliJsxNeePrSIsIuaxpOeFnOaBkiJdLFsiMTMzMzE4NTQiLCLmtbfliJsxNeePrSIsIuadjumUpuiQsSJdLFsiMTMzMzE5MzciLCLmtbfliJsxNeePrSIsIumDnee+v+eoiyJdLFsiMTMzMzE5MjIiLCLmtbfliJsxNeePrSIsIuWPtumbqOWptyJdLFsiMTMzMzE4MzkiLCLmtbfliJsxNeePrSIsIuWQtOS6puW8uiJdLFsiMTMzMzE5MDciLCLmtbfliJsxNeePrSIsIuWvv+S9s+eluiJdLFsiMTMzMzE5MTgiLCLmtbfliJsxNeePrSIsIuayiOmbqOiQsSJdLFsiMTMzMzE4NDMiLCLmtbfliJsxNeePrSIsIumZiOW9sSJdLFsiMTMzMzE5MjYiLCLmtbfliJsxNeePrSIsIuayiOS5kOeRtiJdLFsiMTMzMzE4NTMiLCLmtbfliJsxNeePrSIsIumZiOiHtOmYsyJdLFsiMTMzMzE5MzIiLCLmtbfliJsxNeePrSIsIumDkeWKm+e7tCJdLFsiMTMzMzE5MzAiLCLmtbfliJsxNeePrSIsIuiRo+WtkOaJvyJdLFsiMTMzMzE4NDUiLCLmtbfliJsxNeePrSIsIuS9leWwkSJdLFsiMTMzMzE5MjUiLCLmtbfliJsxNeePrSIsIumrmOiwpuW/sSJdLFsiMTMzMzQ0ODQiLCLmtbfliJsxOOePrSIsIuWQtOaAneiKgyJdLFsiMTMzMzQ0MzkiLCLmtbfliJsxOOePrSIsIuWPtuWFi+mdniJdLFsiMTMzMzQ0NTIiLCLmtbfliJsxOOePrSIsIuaWueWkqeWLkiJdLFsiMTMzMzQ0MzMiLCLmtbfliJsxOOePrSIsIumCueaik+a2tSJdLFsiMTMzMzQ0MjUiLCLmtbfliJsxOOePrSIsIuWNouiKt+iPoSJdLFsiMTMzMzQ0NDYiLCLmtbfliJsxOOePrSIsIuWuo+WQr+iIqiJdLFsiMTMzMzQ0MzYiLCLmtbfliJsxOOePrSIsIuWQtOWPiOWPiCJdLFsiMTMzMzQ0NjIiLCLmtbfliJsxOOePrSIsIuWGr+aCoOeEtiJdLFsiMTMzMzQ0NzciLCLmtbfliJsxOOePrSIsIueuoeazveeGuSJdLFsiMTMzMzQ0NTQiLCLmtbfliJsxOOePrSIsIuiigeWHjOeakyJdLFsiMTMzMzQ0NDIiLCLmtbfliJsxOOePrSIsIueOi+WuuOeroCJdLFsiMTMzMzQ0NzEiLCLmtbfliJsxOOePrSIsIuWRqOaAoeaEgyJdLFsiMTMzMzQ0NDciLCLmtbfliJsxOOePrSIsIuael+ayiOaAoSJdLFsiMTMzMzQ0MjciLCLmtbfliJsxOOePrSIsIuW+kOaik+m9kCJdLFsiMTMzMzQ0NjYiLCLmtbfliJsxOOePrSIsIuWGr+aYk+aIkCJdLFsiMTMzMzQ0MzAiLCLmtbfliJsxOOePrSIsIuWImOaYsei+sCJdLFsiMTMzMzQ0MzgiLCLmtbfliJsxOOePrSIsIuWRqOmbqOaZlyJdLFsiMTMzMzQ0NDEiLCLmtbfliJsxOOePrSIsIumDkeiMl+mBpSJdLFsiMTMzMzQ0MjkiLCLmtbfliJsxOOePrSIsIueOi+WuniJdLFsiMTMzMzQ0ODIiLCLmtbfliJsxOOePrSIsIuWUkOehlSJdLFsiMTMzMzQ0NTciLCLmtbfliJsxOOePrSIsIuWkj+WtkOi9qSJdLFsiMTMzMzQ0MzQiLCLmtbfliJsxOOePrSIsIuW+kOmcsuaAoSJdLFsiMTMzMzQ0MjMiLCLmtbfliJsxOOePrSIsIuaxquedv+eGmSJdLFsiMTMzMzQ0NzkiLCLmtbfliJsxOOePrSIsIumZiOeRnuS5iyJdLFsiMTMzMzQ0MzciLCLmtbfliJsxOOePrSIsIumZiOWuh+eUtSJdLFsiMTMzMzQ0ODAiLCLmtbfliJsxOOePrSIsIueOi+mbqOi9qSJdLFsiMTMzMzQ0ODMiLCLmtbfliJsxOOePrSIsIumCteaso+mbhSJdLFsiMTMzMzQ0ODUiLCLmtbfliJsxOOePrSIsIuautea3u+WmjSJdLFsiMTMzMzQ0MzIiLCLmtbfliJsxOOePrSIsIuayiOeGoOi9qSJdLFsiMTMzMzQ0NjQiLCLmtbfliJsxOOePrSIsIuW8oOWWhui9qSJdLFsiMTMzMzQ0NzIiLCLmtbfliJsxOOePrSIsIuWQleWFtuaHiyJdLFsiMTMzMzQ0NDUiLCLmtbfliJsxOOePrSIsIuiuuOaZkyJdLFsiMTMzMzQ0NjEiLCLmtbfliJsxOOePrSIsIuaItOWWhueEsSJdLFsiMTMzMzQ0NzgiLCLmtbfliJsxOOePrSIsIumSn+eOpSJdLFsiMTMzMzQ0MzUiLCLmtbfliJsxOOePrSIsIuS7o+Wkj+eRniJdLFsiMTMzMzQ0NTAiLCLmtbfliJsxOOePrSIsIuWQleaso+W9pCJdLFsiMTMzMzQ0MjYiLCLmtbfliJsxOOePrSIsIuWAqua1qeWGiSJdLFsiMTMzMzQ0MjgiLCLmtbfliJsxOOePrSIsIuWQtOS5pua2tSJdLFsiMTMzMzQ0NzQiLCLmtbfliJsxOOePrSIsIuWRqOWtkOe/lCJdLFsiMTMzMzQ0MjQiLCLmtbfliJsxOOePrSIsIuWQtOWzu+eGmSJdLFsiMTMzMzQ0NzAiLCLmtbfliJsxOOePrSIsIuaigea0m+aIkCJdLFsiMTMzMzQ0NTMiLCLmtbfliJsxOOePrSIsIueOi+Wuh+WNmiJdLFsiMTMzMzQ0NzUiLCLmtbfliJsxOOePrSIsIueOi+e/jOi9qSJdLFsiMTMzMzQ0NTUiLCLmtbfliJsxOOePrSIsIuayiOiIqua2myJdLFsiMTMzMzQ0NzMiLCLmtbfliJsxOOePrSIsIueOi+avhea2tSJdLFsiMTMzMzQ0NzYiLCLmtbfliJsxOOePrSIsIumrmOmdmeiLpSJdLFsiMTMzMzQ0NDQiLCLmtbfliJsxOOePrSIsIuS5lOacquW4jCJdXQ==";
+    const STUDENT_ROSTER = (() => {
+      try {
+        const bin = atob(ROSTER_B64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const raw = JSON.parse(new TextDecoder("utf-8").decode(bytes));
+        return raw.map(r => ({ examId: r[0], cls: r[1], name: r[2] }));
+      } catch (e) {
+        return [];
+      }
+    })();
+
+    const ROSTER_MAP = new Map(STUDENT_ROSTER.map(s => [s.examId, s]));
+    const STORAGE_USER_KEY = "enstudy_current_user_v1";
+    const STORAGE_LOGS_KEY = "enstudy_local_login_logs_v1";
+    let adminAuthenticated = false;
+    let cachedLogs = [];
+
+    function isCloudConfigured() {
+      return Boolean(CLOUD_CONFIG.supabaseUrl.trim() && CLOUD_CONFIG.supabaseAnonKey.trim());
+    }
+
+    function formatNow(isoStr) {
+      const d = isoStr ? new Date(isoStr) : new Date();
+      if (isNaN(d.getTime())) return isoStr || "";
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+    }
+
+    function getDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone|iPad|iPod/i.test(ua)) return "iOS设备";
+      if (/Android/i.test(ua)) return "安卓手机";
+      if (/Windows/i.test(ua)) return "Windows电脑";
+      if (/Macintosh/i.test(ua)) return "Mac电脑";
+      return "浏览器";
+    }
+
+    function loadLocalLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LOGS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalLog(record) {
+      try {
+        const arr = loadLocalLogs();
+        arr.push(record);
+        localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(arr.slice(-2000)));
+      } catch (e) {}
+    }
+
+    async function pushLogToCloud(record) {
+      if (!isCloudConfigured()) return;
+      try {
+        const url = `${CLOUD_CONFIG.supabaseUrl.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.tableName}`;
+        await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": CLOUD_CONFIG.supabaseAnonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`,
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify({
+            exam_id: record.examId,
+            student_name: record.name,
+            class_name: record.cls,
+            device: record.device
+          })
+        });
+      } catch (e) {
+        // 云端上报失败不阻塞学生正常学习
+      }
+    }
+
+    async function fetchAllLogs() {
+      const localLogs = loadLocalLogs();
+      if (!isCloudConfigured()) {
+        cachedLogs = localLogs;
+        return cachedLogs;
+      }
+      try {
+        const url = `${CLOUD_CONFIG.supabaseUrl.replace(/\/+$/, "")}/rest/v1/${CLOUD_CONFIG.tableName}?select=exam_id,student_name,class_name,login_time,device&order=login_time.desc&limit=2000`;
+        const res = await fetch(url, {
+          headers: {
+            "apikey": CLOUD_CONFIG.supabaseAnonKey,
+            "Authorization": `Bearer ${CLOUD_CONFIG.supabaseAnonKey}`
+          }
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const rows = await res.json();
+        cachedLogs = rows.map(r => ({
+          examId: String(r.exam_id || ""),
+          name: String(r.student_name || ""),
+          cls: String(r.class_name || ""),
+          time: formatNow(r.login_time),
+          device: r.device || ""
+        }));
+        return cachedLogs;
+      } catch (e) {
+        showToast("⚠️ 云端拉取失败，已暂示本机记录");
+        cachedLogs = localLogs;
+        return cachedLogs;
+      }
+    }
+
+    function unlockApp(userObj) {
+      const gate = document.getElementById("loginGate");
+      const mainApp = document.getElementById("mainApp");
+      const pill = document.getElementById("currentUserPill");
+      if (gate) gate.classList.add("hidden");
+      if (mainApp) mainApp.classList.remove("locked");
+      if (pill) {
+        pill.textContent = userObj.role === "teacher"
+          ? "👩‍🏫 老师预览模式"
+          : `👤 ${userObj.cls} · ${userObj.name}`;
+      }
+      try {
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(userObj));
+      } catch (e) {}
+    }
+
+    function lockApp() {
+      try { localStorage.removeItem(STORAGE_USER_KEY); } catch (e) {}
+      const gate = document.getElementById("loginGate");
+      const mainApp = document.getElementById("mainApp");
+      if (gate) gate.classList.remove("hidden");
+      if (mainApp) mainApp.classList.add("locked");
+      showToast("👋 已退出登录");
+    }
+
+    // 学生登录提交
+    document.getElementById("studentLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const examId = document.getElementById("inpExamId").value.trim();
+      const stuName = document.getElementById("inpStuName").value.trim();
+      const errEl = document.getElementById("loginErr");
+      errEl.textContent = "";
+
+      const stu = ROSTER_MAP.get(examId);
+      if (!stu) {
+        errEl.textContent = "❌ 未找到该准考证号，请核对后重新输入";
+        return;
+      }
+      if (stu.name !== stuName) {
+        errEl.textContent = "❌ 准考证号与姓名不匹配，请检查姓名是否输入正确";
+        return;
+      }
+
+      const record = {
+        examId: stu.examId,
+        name: stu.name,
+        cls: stu.cls,
+        time: formatNow(),
+        device: getDeviceLabel()
+      };
+      saveLocalLog(record);
+      pushLogToCloud(record);
+      unlockApp({ role: "student", ...stu });
+      showToast(`🎉 欢迎你，${stu.cls} ${stu.name}！`);
+    });
+
+    // 退出登录
+    document.getElementById("btnLogout").addEventListener("click", lockApp);
+
+    // 打开老师后台弹窗
+    function openAdminModal() {
+      const modal = document.getElementById("adminModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      if (adminAuthenticated) {
+        showAdminDashboard();
+      } else {
+        document.getElementById("adminAuthView").style.display = "";
+        document.getElementById("adminDashView").style.display = "none";
+        document.getElementById("adminErr").textContent = "";
+      }
+    }
+
+    document.getElementById("btnOpenAdminFromGate").addEventListener("click", openAdminModal);
+    document.getElementById("btnAdminPanel").addEventListener("click", openAdminModal);
+
+    const adminModalEl = document.getElementById("adminModal");
+    if (adminModalEl) {
+      adminModalEl.addEventListener("click", e => {
+        if (e.target === adminModalEl) adminModalEl.classList.remove("open");
+      });
+    }
+
+    // 老师登录提交
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = document.getElementById("inpAdminUser").value.trim();
+      const p = document.getElementById("inpAdminPass").value.trim();
+      const err = document.getElementById("adminErr");
+      if (u === TEACHER_AUTH.username && p === TEACHER_AUTH.password) {
+        adminAuthenticated = true;
+        err.textContent = "";
+        showAdminDashboard();
+        showToast("✅ 老师后台验证通过");
+      } else {
+        err.textContent = "❌ 老师账号或密码错误";
+      }
+    });
+
+    async function showAdminDashboard() {
+      document.getElementById("adminAuthView").style.display = "none";
+      document.getElementById("adminDashView").style.display = "";
+      const banner = document.getElementById("syncBanner");
+      const statusTxt = document.getElementById("syncStatusText");
+      if (isCloudConfigured()) {
+        banner.classList.add("cloud-ok");
+        statusTxt.textContent = "☁️ 云端实时同步已连接（Supabase）：正在汇总所有学生跨设备登录记录。";
+      } else {
+        banner.classList.remove("cloud-ok");
+        statusTxt.textContent = "💻 当前为本机演示模式：仅显示本设备记录。按右侧说明 3 分钟配置免费 Supabase 后即可查看全班在家登录情况。";
+      }
+      await fetchAllLogs();
+      renderAdminTable();
+    }
+
+    function buildStudentSummary() {
+      const statMap = new Map();
+      cachedLogs.forEach(log => {
+        const prev = statMap.get(log.examId);
+        if (!prev) {
+          statMap.set(log.examId, { count: 1, lastTime: log.time });
+        } else {
+          prev.count += 1;
+          if (log.time > prev.lastTime) prev.lastTime = log.time;
+        }
+      });
+      return STUDENT_ROSTER.map(s => {
+        const st = statMap.get(s.examId);
+        return {
+          ...s,
+          loggedIn: Boolean(st),
+          count: st ? st.count : 0,
+          lastTime: st ? st.lastTime : "—"
+        };
+      });
+    }
+
+    function renderAdminTable() {
+      const all = buildStudentSummary();
+      const clsFilter = document.getElementById("adminClassFilter").value;
+      const stFilter = document.getElementById("adminStatusFilter").value;
+      const kw = document.getElementById("adminSearchInput").value.trim().toLowerCase();
+
+      const clsScoped = clsFilter === "ALL" ? all : all.filter(x => x.cls === clsFilter);
+      const total = clsScoped.length;
+      const logged = clsScoped.filter(x => x.loggedIn).length;
+      const unlogged = total - logged;
+      const rate = total ? Math.round((logged / total) * 100) : 0;
+
+      document.getElementById("adminKpis").innerHTML = `
+        <div class="admin-kpi"><div class="k-val">${total}</div><div class="k-lbl">应登录人数</div></div>
+        <div class="admin-kpi"><div class="k-val" style="color:#15803d;">${logged}</div><div class="k-lbl">已登录人数</div></div>
+        <div class="admin-kpi"><div class="k-val" style="color:#b45309;">${unlogged}</div><div class="k-lbl">未登录人数</div></div>
+        <div class="admin-kpi"><div class="k-val">${rate}%</div><div class="k-lbl">登录打卡率</div></div>
+      `;
+
+      const filtered = clsScoped.filter(x => {
+        if (stFilter === "YES" && !x.loggedIn) return false;
+        if (stFilter === "NO" && x.loggedIn) return false;
+        if (kw && !x.name.toLowerCase().includes(kw) && !x.examId.includes(kw)) return false;
+        return true;
+      }).sort((a, b) => Number(b.loggedIn) - Number(a.loggedIn));
+
+      const tbody = document.getElementById("adminTableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">暂无符合条件的学生记录</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(x => `
+        <tr>
+          <td>${escapeHtml(x.cls)}</td>
+          <td><code>${escapeHtml(x.examId)}</code></td>
+          <td><strong>${escapeHtml(x.name)}</strong></td>
+          <td><span class="status-dot ${x.loggedIn ? "yes" : "no"}">${x.loggedIn ? "✅ 已登录" : "⏳ 未登录"}</span></td>
+          <td>${x.count}</td>
+          <td>${escapeHtml(x.lastTime)}</td>
+        </tr>
+      `).join("");
+    }
+
+    ["adminClassFilter", "adminStatusFilter"].forEach(id => {
+      document.getElementById(id).addEventListener("change", renderAdminTable);
+    });
+    document.getElementById("adminSearchInput").addEventListener("input", renderAdminTable);
+
+    document.getElementById("btnRefreshCloud").addEventListener("click", async () => {
+      await fetchAllLogs();
+      renderAdminTable();
+      showToast("🔄 已刷新最新登录数据");
+    });
+
+    document.getElementById("btnToggleCloudGuide").addEventListener("click", () => {
+      document.getElementById("cloudGuideBox").classList.toggle("open");
+    });
+
+    document.getElementById("btnCopySql").addEventListener("click", () => {
+      copyText(document.getElementById("sqlSnippetBox").textContent);
+    });
+
+    document.getElementById("btnTeacherEnterSite").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.remove("open");
+      unlockApp({ role: "teacher", name: "老师", cls: "管理端" });
+      showToast("👩‍🏫 已以老师身份进入自学总目录");
+    });
+
+    document.getElementById("btnClearLocalLogs").addEventListener("click", async () => {
+      try { localStorage.removeItem(STORAGE_LOGS_KEY); } catch (e) {}
+      await fetchAllLogs();
+      renderAdminTable();
+      showToast("🗑️ 已清空本机测试记录");
+    });
+
+    document.getElementById("btnCopyUnlogged").addEventListener("click", () => {
+      const clsFilter = document.getElementById("adminClassFilter").value;
+      const list = buildStudentSummary().filter(x => !x.loggedIn && (clsFilter === "ALL" || x.cls === clsFilter));
+      if (!list.length) {
+        showToast("🎉 当前筛选班级已全员登录！");
+        return;
+      }
+      const text = `【未登录周末英语充电站名单（共${list.length}人）】\n` +
+        list.map(x => `${x.cls} ${x.name}`).join("、");
+      copyText(text);
+    });
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      const clsFilter = document.getElementById("adminClassFilter").value;
+      const list = buildStudentSummary().filter(x => clsFilter === "ALL" || x.cls === clsFilter);
+      const header = ["班级", "准考证号", "姓名", "登录状态", "登录次数", "最近登录时间"];
+      const rows = list.map(x => [
+        x.cls,
+        `'${x.examId}`,
+        x.name,
+        x.loggedIn ? "已登录" : "未登录",
+        x.count,
+        x.lastTime
+      ]);
+      const csv = "\uFEFF" + [header, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `周末英语充电站_登录统计_${clsFilter === "ALL" ? "全部班级" : clsFilter}.csv`;
+      a.click();
+      showToast("📥 已导出登录统计表（可用 Excel 直接打开）");
+    });
+
+    // 自动恢复已登录状态
+    (function restoreSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_USER_KEY);
+        if (raw) {
+          const u = JSON.parse(raw);
+          if (u && (u.role === "teacher" || (u.examId && ROSTER_MAP.has(u.examId)))) {
+            unlockApp(u);
+          }
+        }
+      } catch (e) {}
+    })();
+
+  </script>
+</body>
+</html>
